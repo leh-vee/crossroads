@@ -4,7 +4,7 @@
   import Curtains from '$lib/Curtains.svelte';
   import Drop from '$lib/Drop.svelte';
   import Poem from '$lib/Poem.svelte';
-  import { poemIndex, isCursorMooning, isTheButtonDepressed, isPoemRevealed } from '$lib/store.js';
+  import { poemIndex, lineState, isMooning, isFin } from '$lib/store.js';
 
   let browserHeight = $state(undefined);
   let browserWidth = $state(undefined);
@@ -12,6 +12,7 @@
   let btnPxCoords = $state(undefined);
   let btnTopY = $state(undefined);
   let areDimensionsSet = $state(false);  
+  let isNova = $state(false);  
   
   $effect(() => {
     if (browserHeight !== undefined && browserWidth !== undefined) setDimensions();
@@ -33,9 +34,9 @@
   let areCurtainsDrawn = $state(false);
 
   function pageClicked(event) {
-    if (($isCursorMooning || $isPoemRevealed) && 
-        isBtnClick(event.clientX, event.clientY)) {
-      $isTheButtonDepressed = true;
+    if (isBtnClick(event.clientX, event.clientY)) {
+      if ($isMooning) lineState.set('typing');
+      if ($isFin) isNova = true;
     }
   }
 
@@ -67,7 +68,7 @@
           yEndPx={ btnPxCoords[1] } on:splat={ () => { hasDropped = true }} />
       {/if}
       <TheButton x={ btnPxCoords[0] } y={ btnPxCoords[1] }
-        r={ btnRadius } animateIn={ openSesame } />
+        r={ btnRadius } animateIn={ openSesame } animateOut={ isNova } />
     </svg>
   {/if}
 </div>

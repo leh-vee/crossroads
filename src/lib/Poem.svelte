@@ -1,8 +1,7 @@
 <script>
   import Title from '$lib/Title.svelte';
+  import { poemLines, lineState, isTyping, isFin, percentRead } from '$lib/store.js';
   import fitty from 'fitty';
-  import { poemLines, cursorState, isCursorMooning, isCursorTyping, 
-    isTheButtonDepressed, isPoemRevealed } from '$lib/store.js';
 
   let { title, overflowY } = $props();
   
@@ -15,6 +14,11 @@
 
   let fittyLineEls;
   let isNewLine = $state(false);
+
+  let totalChars = $derived(
+    $poemLines.reduce((total, line) => total + line.length, 0)
+  );
+  let completedChars = $state(0);
 
   $effect(() => {
     if (nLines === nLineEls) {
@@ -44,21 +48,26 @@
   }
 
   $effect(() => {
-    if ($isCursorMooning && $isTheButtonDepressed && nextLineToType < nLineEls) typeLine();
+    if ($isTyping && nextLineToType < nLineEls) typeLine();
   });
 
   function typeLine() {
     isNewLine = false;
-    $cursorState = 'typing';
     let nextCharToTypeIndex = 1;
     const typeChar = () => {
       lineEl.textContent = stashedText.slice(0, nextCharToTypeIndex);
+      percentRead.set(
+        Math.round(
+          ((completedChars + nextCharToTypeIndex) / totalChars) * 100
+        ) / 100
+      );
       const char = stashedText.slice(nextCharToTypeIndex - 1, nextCharToTypeIndex);
       if (nextCharToTypeIndex === 1) lineEl.style.visibility = 'visible';
       let typingDelay = randomInt(100, 200);
       if (/[.,;:!?[\]{}\–—]/.test(char)) typingDelay = randomInt(1000, Math.PI * 1000);
       if (nextCharToTypeIndex === stashedText.length) {
-        $cursorState = false;
+        lineState.set('breaking');
+        completedChars = completedChars + stashedText.length;
         setTimeout(endOfLine, typingDelay);
       } else {
         let typingDelay = randomInt(100, 200);
@@ -71,18 +80,15 @@
   }
 
   function endOfLine() {
-    $isTheButtonDepressed = false;
+    nextLineToType += 1;
+    $isFin ? lineState.set('false') : lineState.set('breaking');
     setTimeout(() => {
-      nextLineToType += 1;
-      if (nextLineToType < nLineEls) {
-        newLineSetup();
-      } else {
-        $isPoemRevealed = true;
-      }
+      if (nextLineToType < nLineEls) newLineSetup();
     }, Math.PI * 1000);
   }
 
   function newLineSetup() {
+    lineState.set('germinating');
     stashNextLineText();
     if (isPoemOverflowing) {
       const newLineRect = lineEl.getBoundingClientRect();
@@ -117,9 +123,9 @@
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
-  function postLineAnime(event) {
+  function onLineElAnimeEnd(event) {
     const animeName = event.animationName.split('-').pop();
-    if (animeName === 'emanate') $cursorState = 'mooning';
+    if (animeName === 'emanate') lineState.set('mooning');
   }
 
 </script>
@@ -127,11 +133,13 @@
 <div id='text' style="visibility: {isTextVisible ? 'visible' : 'hidden'}">
   <Title on:titled={ newLineSetup } />
   <div id='poem' bind:this={ poemEl }>
-    <div id='body' class:cursor={ isTextVisible } class:new={ isNewLine } class:typing={ $isCursorTyping } 
+    <div id='body' class:cursor={ isTextVisible } class:new={ isNewLine } class:typing={ $isTyping } 
       style:padding-bottom="{ poemOverflowPx }px">
       {#each $poemLines as line, i}
-        <span class='line' bind:this={ lineEls[i] } onanimationend={ postLineAnime }
-          class:current={ i === nextLineToType }>{ line }</span>
+        <span class='line' bind:this={ lineEls[i] } class:current={ i === nextLineToType }
+          onanimationend={ onLineElAnimeEnd } >
+          { line }
+        </span>
       {/each}
     </div>
   </div>

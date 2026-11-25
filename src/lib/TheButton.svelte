@@ -2,76 +2,46 @@
   import { goto } from '$app/navigation';
   import { tweened } from 'svelte/motion';
   import { untrack } from 'svelte';
-  import { circOut, elasticOut, elasticIn, elasticInOut, quartIn } from 'svelte/easing';
-  import { isTheButtonDepressed, isPoemRevealed, poemMetadata, isCursorMooning } from '$lib/store.js';
+  import { circOut, elasticOut, elasticIn, elasticInOut, quartIn, cubicOut } from 'svelte/easing';
+  import { poemMetadata, percentRead, isFin, isMooning, isTyping, 
+    isGerminating, isBreaking } from '$lib/store.js';
 
-  let { x, y, r, animateIn } = $props();
+  let { x, y, r, animateIn, animateOut } = $props();
 
   const maxDiagonal = untrack(() => Math.hypot(x, y));
   const id = $poemMetadata.sefirahId;
 
-  let isLabelVisible = $state(false);
+  let circumference = $derived(Math.round(2 * Math.PI * r));
+  let readOffset = $derived(Math.round(circumference * (1 - $percentRead)));
 
   const btnRadius = tweened(0, {
     duration: Math.PI * 1000,
     easing: circOut
   });
 
+  $effect(async () => { if (animateIn) btnRadius.set(r) });
+
   const glowRadius = tweened(0, {
     duration: Math.PI * 1000,
     easing: elasticOut
   });
 
-  $effect(async () => {
-    if (animateIn) {
-      isGreyedOut = false;
-      $isPoemRevealed = false;
-      $isTheButtonDepressed = false;
-      await Promise.all([
-        btnRadius.set(r),
-        glowRadius.set(r)
-      ]);
-      isLabelVisible = true;
-    }
-  });
-
-  let isGreyedOut = $state(false);
-  let isAnimateOut = $state(false);
-
-  $effect(async () => {
-    if ($isTheButtonDepressed && $isPoemRevealed) {
-      if (isGreyedOut) {
-        animateOut();
-      } else {
-        $isTheButtonDepressed = false;
-      }
-    } else if ($isTheButtonDepressed && isLabelVisible) {
-      elasticGlow();
-    }
-  });
-
-  async function elasticGlow() {
-    if ($isTheButtonDepressed) {
+  $effect(async () => { 
+    while ($isTyping || $isBreaking) {
       await glowRadius.set(r * 1.5, { duration: 1570, easing: elasticOut });
       await glowRadius.set(r * 1.3, { duration: 1570, easing: elasticIn });
-      elasticGlow();
-    } else {
-      glowRadius.set(r, { easing: elasticInOut } );
     }
-  }
+    if ($isGerminating || $isFin) glowRadius.set(0, { duration: 3141, easing: cubicOut });
+  });
 
-  async function animateOut() {
-    const duration = 314;
-    isAnimateOut = true;
-    glowRadius.set(maxDiagonal * 5, { duration, easing: quartIn });
-    await btnRadius.set(maxDiagonal, { duration, easing: quartIn });
-    goto('/');
-  }
-
-  function postButtonAnime(event) {
-    const animeName = event.animationName.split('-').pop();
-    if (animeName === 'gris') isGreyedOut = true;
-  }
+  $effect(async () => {
+    if (animateOut) {
+      const duration = 314;
+      glowRadius.set(maxDiagonal * 5, { duration, easing: quartIn });
+      await btnRadius.set(maxDiagonal, { duration, easing: quartIn });
+      goto('/');
+    }
+  });
 
 </script>
 
@@ -83,33 +53,37 @@
   </radialGradient>
 </defs>
 
-<g class:period={ $isPoemRevealed }>
-  <circle class="glow" cx={x} cy={y} r={ $glowRadius } fill="url(#glow-grad-{id})" />
-  <circle cx={x} cy={y} r={ $btnRadius } transform-origin="{x}px {y}px"
-    class:cool={ !$isTheButtonDepressed } class:open={ isAnimateOut } 
-    onanimationend={ postButtonAnime } />
-  {#if isLabelVisible && !isGreyedOut}
-    <text x={x} y={y + 2} class:btn-ready={ $isCursorMooning }>{id}</text>
+<g>
+  <circle class="sun" cx={x} cy={y} r={ $glowRadius } fill="url(#glow-grad-{id})" />
+  <circle class="btn" class:cool={ animateIn } class:show={ animateIn && !$isFin }
+    cx={x} cy={y} r={ $btnRadius } transform-origin="{x}px {y}px" />
+  <circle class="progress" class:grey={ $isFin }
+    cx={x} cy={y} r={ $btnRadius } fill="none" transform={`rotate(-90 ${x} ${y})`} 
+    stroke-dasharray={ circumference } stroke-dashoffset={ readOffset } />
+  {#if $isMooning}
+    <text x={x} y={y + 2} >{id}</text>
   {/if}
 </g>
 
 <style>
-  circle.glow {
+  circle.sun {
     stroke: none;
     pointer-events: none;
   }
 
-  circle {
+  circle.btn {
+    stroke-width: 0;
+    stroke: none;
+  }
+
+  circle.btn.show {
     stroke-width: 2;
     stroke: gold;
   }
 
-  circle.open {
-    stroke: none;
-  }
-  
-  circle.cool {
-    animation: coolDown 3.14s ease-out forwards;
+  circle.btn.show.cool {
+    animation: coolDown 3.14s ease-in forwards;
+    stroke: var(--moon-glow-stroke);
   }
 
   @keyframes coolDown {
@@ -121,38 +95,36 @@
     }
   }
 
-  .period circle.cool {
-    animation: gris 3.14s ease-out forwards;
-    stroke: grey;
-  }
-
-  @keyframes gris {
-    0% { 
-      stroke-width: 2;
-      stroke: var(--moon-glow-stroke);
-    }
-    100% { 
-      stroke-width: 1;
-      stroke: grey;
-    }
-  }
-
   text {
     text-anchor: middle;
     alignment-baseline: middle;
-    fill: black;
+    fill: gold;
     font-family: "Rubik", sans-serif;
     font-size: 6dvh;
     z-index: 2;
     pointer-events: none;
   }
 
-  text.btn-ready {
-    fill: gold;
+  circle.progress {
+    stroke-width: 2;
+    stroke: gold;
+    stroke-linecap: butt;
+    stroke-opacity: 1;
+    transition: stroke-dashoffset 50ms linear;
   }
 
-  .period text {
-    transition: fill 3.14s ease-out;
-    fill: black;
+  circle.progress.grey {
+    animation: greyOut 3.14s ease-out forwards;
+  }
+
+  @keyframes greyOut {
+    0% { 
+      stroke-width: 3;
+      stroke: gold;
+    }
+    100% { 
+      stroke-width: 2;
+      stroke: grey;
+    }
   }
 </style>
