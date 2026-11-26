@@ -179,7 +179,7 @@
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <!-- svelte-ignore a11y_no_static_element_interactions -->
         <span id={ id } class='marked x-drift' onclick={ () => clickedAtIndex(index) }
-          class:read={ poemReadById(id)}
+          class:read={ poemReadById(id) }
           class:visible={ areSefirahElsVisible } bind:this={ sefirahEls[id] } >
           {digit}
         </span>
@@ -188,7 +188,10 @@
     {/each}
     {#if lastVisibleCellIndex === tail.length}
       <!-- svelte-ignore a11y_missing_attribute -->
-      <span id='question-mark' class='cell' class:visible={ areSefirahElsVisible }>
+      <!-- svelte-ignore a11y_click_events_have_key_events -->
+      <!-- svelte-ignore a11y_no_static_element_interactions -->
+      <span id='question-mark' class='cell' class:visible={ areSefirahElsVisible }
+        onclick={ () => { $isModalOpen = true } } >
         <a>?</a>
       </span>
     {/if}
