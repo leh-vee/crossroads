@@ -1,6 +1,6 @@
 <script>
   import { isModalOpen } from '$lib/store.js';
-  import welcome from '$lib/content/welcomeLetter.txt?raw';
+  import welcome from '$lib/content/aboutUs.txt?raw';
 
   const paragraphs = welcome.trim().split(/\r?\n\s*\r?\n/);
 </script>
