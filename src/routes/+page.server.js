@@ -3,5 +3,5 @@ export async function load({ fetch }) {
     .then((res) => res.text())
     .then((text) => text.split('').map(Number));
 
-return { longTailOfPi };
+  return { longTailOfPi };
 }
