@@ -1,7 +1,9 @@
 <script>
   import Title from '$lib/Title.svelte';
-  import { poemLines, lineState, isTyping, isFin, percentRead } from '$lib/store.js';
+  import { poemLines, lineState, isTyping, isFin, percentRead, 
+    poemsRead, currentPoemId } from '$lib/store.js';
   import fitty from 'fitty';
+  import { untrack } from 'svelte';
 
   let { title, overflowY } = $props();
   
@@ -50,6 +52,17 @@
   $effect(() => {
     if ($isTyping && nextLineToType < nLineEls) typeLine();
   });
+
+  $effect(() => {
+    if ($isFin) {
+      console.log('poem finished');
+      untrack(updatePoemsRead);
+    }
+  });
+
+  function updatePoemsRead() {
+    $poemsRead = [{ id: $currentPoemId, dateTime: new Date }, ...$poemsRead];
+  }
 
   function typeLine() {
     isNewLine = false;
