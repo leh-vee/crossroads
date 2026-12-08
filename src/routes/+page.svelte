@@ -11,7 +11,7 @@
     $poemTailIndexMap[index] = docId;
   });
   
-  function initializePiTail() {
+  function initializeStore() {
     $piTail = data.longTailOfPi.slice(0, maxIndex + 3);
     $extraTailEnd = data.longTailOfPi.slice(
       $piTail.length + 1,
@@ -20,7 +20,7 @@
   }
   
   const maxIndex = Math.max(...usedTailIndices);
-  initializePiTail();
+  initializeStore();
   $currentPoemId = undefined;
 </script>
 

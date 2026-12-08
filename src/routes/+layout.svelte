@@ -4,7 +4,11 @@
 
 	let { data, children } = $props();
 
-	$poemIndex = data.parsedIndex; 
+	initializeStore();
+
+	function initializeStore() {
+		$poemIndex = data.parsedIndex;
+	}
 </script>
 
 {@render children()}

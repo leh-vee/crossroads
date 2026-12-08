@@ -5,13 +5,17 @@
 
   let { data } = $props();
 
-  if ($currentPoemId !== data.docId ) {
-    $currentPoemId = data.docId;
-    const indexMetadata = $poemIndex[$currentPoemId];
-    $poemMetadata = { ...indexMetadata, ...data.poemMetadata };
-    $poemLines = data.lines
-  }
+  initializeStore();
   $poemsRead = [{ id: $currentPoemId, dateTime: new Date }, ...$poemsRead];
+
+  function initializeStore() {
+    if ($currentPoemId !== data.docId ) {
+      $currentPoemId = data.docId;
+      const indexMetadata = $poemIndex[$currentPoemId];
+      $poemMetadata = { ...indexMetadata, ...data.poemMetadata };
+      $poemLines = data.lines
+    }   
+  }
 </script>
 
 <ThePage />
