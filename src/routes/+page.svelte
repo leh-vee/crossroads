@@ -10,10 +10,17 @@
     usedTailIndices.push(index);
     $poemTailIndexMap[index] = docId;
   });
-
+  
+  function initializePiTail() {
+    $piTail = data.longTailOfPi.slice(0, maxIndex + 3);
+    $extraTailEnd = data.longTailOfPi.slice(
+      $piTail.length + 1,
+      $piTail.length + 21
+    );
+  }
+  
   const maxIndex = Math.max(...usedTailIndices);
-  $piTail = data.longTailOfPi.slice(0, maxIndex + 3);
-  $extraTailEnd = data.longTailOfPi.slice($piTail.length + 1, $piTail.length + 21);
+  initializePiTail();
   $currentPoemId = undefined;
 </script>
 
