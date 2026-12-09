@@ -8,6 +8,12 @@
   const selectionWindowHydrated = selectionWindow.hydrated;
   let indexCardEl = $state(undefined);
   let isSideFlip = $state(false);
+  let isMapMarkerSelected = $state(false);
+  let isMatrixSliceSelected = $state(false);
+
+  $effect(() => {
+    if (isMapMarkerSelected && isMatrixSliceSelected) rotateCard();
+  });
 
   async function showPoem(e) {
     if (e.propertyName === 'transform' && $currentPoemId !== undefined) {
@@ -15,7 +21,8 @@
     } 
   }
 
-  function poemTransition(rAngle) {
+  function rotateCard() {
+    const rAngle = $isEmForMatrix ? -90 : 270;
     indexCardEl.style.transitionProperty = 'transform';
     indexCardEl.style.transform = `rotateY(${rAngle}deg)`;
   }
@@ -29,10 +36,10 @@
   {#if $selectionWindowHydrated }
     <div id="index-card" bind:this={ indexCardEl } class:flipped={ $isEmForMatrix } ontransitionend={ showPoem }>
       <div id="map-index" class="card-side">
-        <Map on:markerSelected={ e => poemTransition(270) } />
+        <Map on:markerSelected={ () => { isMapMarkerSelected = true } } />
       </div>
       <div id="matrix-index" class="card-side">
-        <Matrix on:piSliceSelected={ e => poemTransition(-90) } />
+        <Matrix on:piSliceSelected={ () => { isMatrixSliceSelected = true } } />
       </div>
     </div>
   {/if}
