@@ -23,7 +23,6 @@
 
   function rotateCard() {
     const rAngle = $isEmForMatrix ? -90 : 270;
-    indexCardEl.style.transitionProperty = 'transform';
     indexCardEl.style.transform = `rotateY(${rAngle}deg)`;
   }
 
