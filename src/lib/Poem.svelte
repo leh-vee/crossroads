@@ -55,7 +55,6 @@
 
   $effect(() => {
     if ($isFin) {
-      console.log('poem finished');
       untrack(updatePoemsRead);
     }
   });
