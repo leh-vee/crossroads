@@ -3,7 +3,7 @@
   import Matrix from '$lib/Matrix.svelte';
   import Modal from '$lib/Modal.svelte';
   import { selectionWindow, isEmForMatrix, currentPoemId, 
-    readPoemIds, isModalOpen } from '$lib/store.js';
+    isModalOpen } from '$lib/store.js';
 
   const selectionWindowHydrated = selectionWindow.hydrated;
   let indexCardEl = $state(undefined);
@@ -11,7 +11,6 @@
 
   async function showPoem(e) {
     if (e.propertyName === 'transform' && $currentPoemId !== undefined) {
-      if (!$readPoemIds.includes($currentPoemId)) selectionWindow.increment();
       window.location.assign(`/${$currentPoemId}`);
     } 
   }

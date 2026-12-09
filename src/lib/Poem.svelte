@@ -1,7 +1,7 @@
 <script>
   import Title from '$lib/Title.svelte';
   import { poemLines, lineState, isTyping, isFin, percentRead, 
-    poemsRead, currentPoemId } from '$lib/store.js';
+    readPoemIds, poemsRead, currentPoemId, selectionWindow } from '$lib/store.js';
   import fitty from 'fitty';
   import { untrack } from 'svelte';
 
@@ -60,6 +60,7 @@
   });
 
   function updatePoemsRead() {
+    if (!$readPoemIds.includes($currentPoemId)) selectionWindow.increment();
     $poemsRead = [{ id: $currentPoemId, dateTime: new Date }, ...$poemsRead];
   }
 
