@@ -284,7 +284,7 @@
   }
 
   span.digit .marked {
-    color: var(--moon-glow-fill);
+    color: gold;
     font-weight: 400;
     font-size: 150%;
     visibility: hidden;
@@ -295,7 +295,7 @@
   }
 
   span.digit .marked.read {
-    color: gold;
+    color: dimgrey;
   }
 
   .x-drift {

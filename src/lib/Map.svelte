@@ -255,7 +255,7 @@
   }
 
   function getMarkerColour(isPoemRead) {
-    return isPoemRead ? '#BEEEFF' : 'gold';
+    return isPoemRead ? 'dimgrey' : 'gold';
   }
 
   function newMarkerStyle(radius, color = 'gold') {
