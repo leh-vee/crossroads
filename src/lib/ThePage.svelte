@@ -2,7 +2,7 @@
   import StreetLines from '$lib/StreetLines.svelte';
   import TheButton from '$lib/TheButton.svelte';
   import Curtains from '$lib/Curtains.svelte';
-  import Drop from '$lib/Drop.svelte';
+  import TheDrop from '$lib/TheDrop.svelte';
   import Poem from '$lib/Poem.svelte';
   import { poemIndex, lineState, isMooning, isFin } from '$lib/store.js';
 
@@ -64,7 +64,7 @@
       <Curtains w={ innerWidth } h={ innerHeight } animateIn={ openSesame } 
         on:drawn={ () => { areCurtainsDrawn = true } } />
       {#if !hasDropped}
-        <Drop xCentrePx={ btnPxCoords[0] } screenHeight={ innerHeight }
+        <TheDrop xCentrePx={ btnPxCoords[0] } screenHeight={ innerHeight }
           yEndPx={ btnPxCoords[1] } on:splat={ () => { hasDropped = true }} />
       {/if}
       <TheButton x={ btnPxCoords[0] } y={ btnPxCoords[1] }
