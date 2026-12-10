@@ -2,7 +2,7 @@
   import { quadInOut, quadOut } from 'svelte/easing';
   import { tweened } from 'svelte/motion';
   import { onMount, createEventDispatcher } from 'svelte';
-  import { poemMetadata } from '$lib/store.js';
+  import { poemMetadata, isCurrentPoemRead } from '$lib/store.js';
   import markdownit from 'markdown-it';
 
   const md = markdownit();
@@ -42,7 +42,7 @@
 </script>
 
 <div id='wrapper'>
-  <div id='title' style="width: {$widthPercent}%">{ typedTitle }</div>
+  <div id='title' class:cool={ $isCurrentPoemRead } style="width: {$widthPercent}%">{ typedTitle }</div>
   {#if hasEpigraph }<div id='epigraph' class:visible={ isTitled }>{@html renderedEpigraph }</div>{/if}
 </div>
 
@@ -70,7 +70,10 @@
     font-size: 5dvw;
     height: 5dvw;
     color: var(--moon-glow-fill);
-    border-bottom: 2px solid gold;
+    border-bottom: 2px solid var(--moon-glow-stroke);
+  }
+  
+  #title.cool {
     animation: cool 3.14s ease-out forwards;
   }
   

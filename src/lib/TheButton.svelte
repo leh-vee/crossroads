@@ -3,7 +3,7 @@
   import { tweened } from 'svelte/motion';
   import { untrack } from 'svelte';
   import { circOut, elasticOut, elasticIn, elasticInOut, quartIn, cubicOut } from 'svelte/easing';
-  import { poemMetadata, percentRead, isFin, isMooning, isTyping, 
+  import { poemMetadata, percentRead, isFin, isMooning, isTyping, isCurrentPoemRead,
     isGerminating, isBreaking } from '$lib/store.js';
 
   let { x, y, r, animateIn, animateOut } = $props();
@@ -55,7 +55,7 @@
 
 <g>
   <circle class="sun" cx={x} cy={y} r={ $glowRadius } fill="url(#glow-grad-{id})" />
-  <circle class="btn" class:cool={ animateIn } class:show={ animateIn && !$isFin }
+  <circle class="btn" class:cool={ animateIn && $isCurrentPoemRead } class:show={ animateIn && !$isFin }
     cx={x} cy={y} r={ $btnRadius } transform-origin="{x}px {y}px" />
   <circle class="progress" class:grey={ $isFin }
     cx={x} cy={y} r={ $btnRadius } fill="none" transform={`rotate(-90 ${x} ${y})`} 
@@ -78,12 +78,11 @@
 
   circle.btn.show {
     stroke-width: 2;
-    stroke: gold;
+    stroke: var(--moon-glow-stroke);
   }
 
   circle.btn.show.cool {
     animation: coolDown 3.14s ease-in forwards;
-    stroke: var(--moon-glow-stroke);
   }
 
   @keyframes coolDown {

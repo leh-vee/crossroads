@@ -40,6 +40,13 @@ export const readPoemIds = derived(poemsRead, ($poemsRead) => {
   return [...new Set($poemsRead.map(p => p.id))];
 });
 
+export const isCurrentPoemRead = derived(
+  [currentPoemId, readPoemIds], ([$currentPoemId, $readPoemIds]) => {
+    if ($currentPoemId === undefined) return false;
+    return $readPoemIds.includes($currentPoemId);
+  }
+);
+
 export const selectionWindow = (() => {
   const defaultValue = { n: 0, dateTime: null }
   const base = localStorageWritable('selectionWindow', defaultValue);
