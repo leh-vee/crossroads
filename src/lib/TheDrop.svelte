@@ -13,8 +13,6 @@
   const piSecs = Math.PI * 1000;
   const piRemainderSecs = (Math.PI - 3) * 1000;
 
-  let stopColour = $derived($isCurrentPoemRead ? 'gold' : '#BEEEFF');
-
   onMount(() => {
     yHeadPx.set(yEndPx, { duration: piSecs, easing: expoOut });
     setTimeout(async () => {
@@ -28,7 +26,7 @@
   <linearGradient id="tail-gradient" gradientUnits="userSpaceOnUse"
     x1={ xCentrePx } x2={ xCentrePx } y1={ $yTailPx } y2={ $yHeadPx }>
     <stop offset="0%" stop-color="black"/>
-    <stop offset="100%" stop-color={ stopColour } />
+    <stop offset="100%" stop-color="gold" />
   </linearGradient>
 </defs>
 <line

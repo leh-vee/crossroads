@@ -230,7 +230,7 @@
     animation: breathe 3.14s ease-in-out infinite;
     position: relative;
     left: 3px;
-    background: gold;
+    background: #EBBC14;
     box-shadow: 0 0 0.5em gold;
   }
 

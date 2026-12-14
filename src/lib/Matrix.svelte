@@ -284,7 +284,7 @@
   }
 
   span.digit .marked {
-    color: var(--moon-glow-fill);
+    color: #BD9C42;
     font-weight: 400;
     font-size: 150%;
     visibility: hidden;

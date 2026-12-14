@@ -55,9 +55,9 @@
 
 <g>
   <circle class="sun" cx={x} cy={y} r={ $glowRadius } fill="url(#glow-grad-{id})" />
-  <circle class="btn" class:cool={ animateIn && $isCurrentPoemRead } class:show={ animateIn && !$isFin }
+  <circle class="btn" class:cool={ animateIn } class:show={ animateIn && !$isFin }
     cx={x} cy={y} r={ $btnRadius } transform-origin="{x}px {y}px" />
-  <circle class="progress" class:grey={ $isFin }
+  <circle class="progress" class:dim={ $isFin } class:hide={ animateOut }
     cx={x} cy={y} r={ $btnRadius } fill="none" transform={`rotate(-90 ${x} ${y})`} 
     stroke-dasharray={ circumference } stroke-dashoffset={ readOffset } />
   {#if $isMooning}
@@ -78,10 +78,7 @@
 
   circle.btn.show {
     stroke-width: 2;
-    stroke: var(--moon-glow-stroke);
-  }
-
-  circle.btn.show.cool {
+    stroke: gold;
     animation: coolDown 3.14s ease-in forwards;
   }
 
@@ -90,7 +87,7 @@
       stroke: gold; 
     }
     100% { 
-      stroke: var(--moon-glow-stroke);
+      stroke: dimgrey;
     }
   }
 
@@ -105,25 +102,27 @@
   }
 
   circle.progress {
-    stroke-width: 2;
+    stroke-width: 1;
     stroke: gold;
     stroke-linecap: butt;
     stroke-opacity: 1;
     transition: stroke-dashoffset 50ms linear;
   }
 
-  circle.progress.grey {
-    animation: greyOut 3.14s ease-out forwards;
+  circle.progress.dim {
+    animation: dim 3.14s ease-out forwards;
   }
 
-  @keyframes greyOut {
+  @keyframes dim {
     0% { 
-      stroke-width: 3;
       stroke: gold;
     }
     100% { 
-      stroke-width: 2;
-      stroke: grey;
+      stroke: #BD9C42;
     }
+  }
+
+  circle.progress.hide {  
+    stroke: none;
   }
 </style>
