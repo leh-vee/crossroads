@@ -67,6 +67,12 @@
   function typeLine() {
     isNewLine = false;
     let nextCharToTypeIndex = 1;
+    const poemRectTop = poemEl.getBoundingClientRect().top;
+    const lineRectTop = lineEl.getBoundingClientRect().top;
+    if (lineRectTop < poemRectTop) {
+      const lineTop = poemEl.scrollTop + lineRectTop - poemRectTop;
+      poemEl.scrollTo({ top: lineTop, behavior: "smooth" });
+    }
     const typeChar = () => {
       lineEl.textContent = stashedText.slice(0, nextCharToTypeIndex);
       percentRead.set(
@@ -108,7 +114,7 @@
       const newLineBottomDelta = newLineRect.bottom; 
       const newLineOverMarginByPx = newLineBottomDelta - bottomMarginY;
       if (newLineOverMarginByPx > 0) {
-        poemEl.scrollTo({ top: poemEl.scrollTop + newLineOverMarginByPx, behavior: "smooth" })
+        poemEl.scrollTo({ top: poemEl.scrollTop + newLineOverMarginByPx, behavior: "smooth" });
       }
     }
     isNewLine = true;
