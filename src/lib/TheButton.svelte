@@ -27,7 +27,7 @@
   });
 
   $effect(async () => { 
-    while ($isTyping || $isBreaking) {
+    while ($isTyping || $isBreaking ) {
       await glowRadius.set(r * 1.5, { duration: 1570, easing: elasticOut });
       await glowRadius.set(r * 1.3, { duration: 1570, easing: elasticIn });
     }
@@ -55,12 +55,12 @@
 
 <g>
   <circle class="sun" cx={x} cy={y} r={ $glowRadius } fill="url(#glow-grad-{id})" />
-  <circle class="btn" class:cool={ animateIn } class:show={ animateIn && !$isFin }
+  <circle class="btn" class:show={ animateIn && !$isFin }
     cx={x} cy={y} r={ $btnRadius } transform-origin="{x}px {y}px" />
-  <circle class="progress" class:dim={ $isFin } class:hide={ animateOut }
+  <circle class="progress" class:hide={ animateOut }
     cx={x} cy={y} r={ $btnRadius } fill="none" transform={`rotate(-90 ${x} ${y})`} 
     stroke-dasharray={ circumference } stroke-dashoffset={ readOffset } />
-  {#if $isMooning}
+  {#if $isMooning }
     <text x={x} y={y + 2} >{id}</text>
   {/if}
 </g>
@@ -78,17 +78,7 @@
 
   circle.btn.show {
     stroke-width: 2;
-    stroke: gold;
-    animation: coolDown 3.14s ease-in forwards;
-  }
-
-  @keyframes coolDown {
-    0%   { 
-      stroke: gold; 
-    }
-    100% { 
-      stroke: dimgrey;
-    }
+    stroke: #EBBC14;
   }
 
   text {
@@ -102,24 +92,11 @@
   }
 
   circle.progress {
-    stroke-width: 1;
-    stroke: gold;
+    stroke-width: 3;
+    stroke: black;
     stroke-linecap: butt;
     stroke-opacity: 1;
     transition: stroke-dashoffset 50ms linear;
-  }
-
-  circle.progress.dim {
-    animation: dim 3.14s ease-out forwards;
-  }
-
-  @keyframes dim {
-    0% { 
-      stroke: gold;
-    }
-    100% { 
-      stroke: #BD9C42;
-    }
   }
 
   circle.progress.hide {  
