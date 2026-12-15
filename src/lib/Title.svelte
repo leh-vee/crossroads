@@ -100,11 +100,11 @@
 
   @keyframes concretize {
     0%   { 
-      color: gold;
+      color: #CDA532;
       opacity: 0;
     }
     100% { 
-      color: lightgoldenrodyellow;
+      color: ghostwhite;
       opacity: 1;
     }
   }

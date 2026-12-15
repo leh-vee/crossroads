@@ -78,7 +78,7 @@
 
   circle.btn.show {
     stroke-width: 2;
-    stroke: #EBBC14;
+    stroke: #CDA532;
   }
 
   text {
