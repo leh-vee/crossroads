@@ -255,7 +255,7 @@
   }
 
   function getMarkerColour(isPoemRead) {
-    return isPoemRead ? 'gold' : '#BD9C42';
+    return isPoemRead ? 'black' : 'gold';
   }
 
   function newMarkerStyle(radius, color = 'gold') {
