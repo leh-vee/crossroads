@@ -6,7 +6,7 @@
   import { poemMetadata, percentRead, isFin, isMooning, isTyping, isCurrentPoemRead,
     isGerminating, isBreaking } from '$lib/store.js';
 
-  let { x, y, r, animateIn, animateOut } = $props();
+  let { x, y, r, strokeWidth, animateIn, animateOut } = $props();
 
   const maxDiagonal = untrack(() => Math.hypot(x, y));
   const id = $poemMetadata.sefirahId;
@@ -55,9 +55,9 @@
 
 <g>
   <circle class="sun" cx={x} cy={y} r={ $glowRadius } fill="url(#glow-grad-{id})" />
-  <circle class="btn" class:show={ animateIn && !$isFin }
+  <circle class="btn" class:show={ animateIn && !$isFin } stroke-width={ strokeWidth }
     cx={x} cy={y} r={ $btnRadius } transform-origin="{x}px {y}px" />
-  <circle class="progress" class:hide={ animateOut }
+  <circle class="progress" class:hide={ animateOut } stroke-width={ strokeWidth + 1 }
     cx={x} cy={y} r={ $btnRadius } fill="none" transform={`rotate(-90 ${x} ${y})`} 
     stroke-dasharray={ circumference } stroke-dashoffset={ readOffset } />
   {#if $isMooning }
@@ -72,12 +72,10 @@
   }
 
   circle.btn {
-    stroke-width: 0;
     stroke: none;
   }
 
   circle.btn.show {
-    stroke-width: 2;
     stroke: #CDA532;
   }
 
@@ -92,7 +90,6 @@
   }
 
   circle.progress {
-    stroke-width: 3;
     stroke: black;
     stroke-linecap: butt;
     stroke-opacity: 1;

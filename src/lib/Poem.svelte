@@ -128,7 +128,7 @@
       poemOverflowPx = Math.ceil(
         Math.min(((poemBtmPx - overflowY) * 2), windowHeight - overflowY)
       );
-      poemOverflowPx += 5; // add 5px margin
+      poemOverflowPx += 10; // add 10px margin
     }
   }
 

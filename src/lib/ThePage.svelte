@@ -9,6 +9,7 @@
   let browserHeight = $state(undefined);
   let browserWidth = $state(undefined);
   let btnRadius = $state(undefined);
+  let btnStrokeWidth = $state(2);
   let btnPxCoords = $state(undefined);
   let btnTopY = $state(undefined);
   let areDimensionsSet = $state(false);  
@@ -23,7 +24,7 @@
     const x = browserWidth / 2; 
     const y = browserHeight - Math.round(browserHeight * 0.05) - btnRadius; 
     btnPxCoords = [x, y];
-    btnTopY = y - btnRadius;
+    btnTopY = y - (btnRadius + btnStrokeWidth * 2);
     areDimensionsSet = true;
   }
 
@@ -67,8 +68,8 @@
         <TheDrop xCentrePx={ btnPxCoords[0] } screenHeight={ innerHeight }
           yEndPx={ btnPxCoords[1] } on:splat={ () => { hasDropped = true }} />
       {/if}
-      <TheButton x={ btnPxCoords[0] } y={ btnPxCoords[1] }
-        r={ btnRadius } animateIn={ openSesame } animateOut={ isNova } />
+      <TheButton x={ btnPxCoords[0] } y={ btnPxCoords[1] } r={ btnRadius }
+        strokeWidth={ btnStrokeWidth } animateIn={ openSesame } animateOut={ isNova } />
     </svg>
   {/if}
 </div>
