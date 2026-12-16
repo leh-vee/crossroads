@@ -1,8 +1,11 @@
 <script>
   import { isModalOpen } from '$lib/store.js';
-  import welcome from '$lib/content/aboutUs.txt?raw';
+  import aboutUsMarkdown from '$lib/content/aboutUs.md?raw';
+  import markdownit from 'markdown-it';
 
-  const paragraphs = welcome.trim().split(/\r?\n\s*\r?\n/);
+  const md = markdownit();
+
+  const aboutUsParagraphs = aboutUsMarkdown.trim().split(/\r?\n\s*\r?\n/);
 </script>
 
 <div id="modal">
@@ -10,8 +13,8 @@
     aria-label="Close modal">&times;</button>
   <h1>Crossroads</h1>
   <div id='about-us'>
-    {#each paragraphs as paragraph}
-      <p>{paragraph}</p>
+    {#each aboutUsParagraphs as paragraph}
+      {@html md.render(paragraph)}
     {/each}
   </div>
 </div>
@@ -62,8 +65,5 @@
     color: ghostwhite;  
     line-height: 1.5;
   }
-  
-  p {
-    white-space: pre-line;
-  }
+
 </style>
