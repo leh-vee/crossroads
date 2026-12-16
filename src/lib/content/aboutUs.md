@@ -4,7 +4,7 @@ Each poem collected here is inspired by another's remembrance of the place I liv
 
 If I haven’t already, I'd like to ask you someday, should our paths cross.
 
-Assuming your perspective from within my crowded, imaginal city reveals it in a new light, glinting with the possibility of finding myself there, toward the horizon of us.
+Assuming your perspective from within my crowded, imaginal city reveals it in a new light, glinting with the possibility of finding myself there toward the horizon of us.
 
 Learn about my hopes for this project and how you can help me realize it more fully by visiting the Crossroads crowdfunding page.
 
