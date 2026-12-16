@@ -8,8 +8,8 @@
 <div id="modal">
   <button id="close-btn" onclick={() => $isModalOpen = false} 
     aria-label="Close modal">&times;</button>
-  <div id="modal-content">
-    <h1>About Us</h1>
+  <h1>Crossroads</h1>
+  <div id='about-us'>
     {#each paragraphs as paragraph}
       <p>{paragraph}</p>
     {/each}
@@ -27,12 +27,24 @@
     background-color: rgba(255, 255, 255, 0);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    overflow-y: auto;
+  }
+
+  h1 {
+    text-align: center;
+    width: 100%;
+    margin: 5dvw 0 0 0;
+    padding: 0px;
+    font-family: "Bitcount Prop Single", system-ui;
+    color: gold;
+    font-weight: 300;
+    font-size: 15dvw;
   }
 
   #close-btn {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 2.5dvw;
+    right: 2.5dvw;
     background: none;
     border: none;
     cursor: pointer;
@@ -43,32 +55,15 @@
     transition: background-color 0.2s;
   }
 
-  #close-btn:hover {
-    background-color: rgba(0, 0, 0, 0.1);
-  }
-
-  #modal-content {
-    width: min(48rem, calc(100% - 3rem));
-    max-height: calc(100% - 6rem);
-    margin: 0 auto;
-    overflow-y: auto;
-    color: ghostwhite;
+  #about-us {
+    padding: 0 10dvw;
     font-family: Helvetica, sans-serif;
+    font-size: 1.2rem;
+    color: ghostwhite;  
     line-height: 1.5;
   }
-
-  h1 {
-    text-align: center;
-    margin: 10px;
-    padding: 0;
-    font-family: "Bitcount Prop Single", system-ui;
-    color: gold;
-    font-weight: 300;
-    font-size: 13dvw;
-  }
-
+  
   p {
-    margin: 1rem 0;
     white-space: pre-line;
   }
 </style>
