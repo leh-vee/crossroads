@@ -146,6 +146,7 @@
     if ($isPoemSelected) {
       nSefirahsTween.set(nSefirahElsVisible, { duration: 0 })
       await nSefirahsTween.set(1, { duration: 1000, easing: linear });
+      await tick();
       dispatch('piSliceSelected');
     }
   });
