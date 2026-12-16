@@ -91,7 +91,7 @@
 
   circle.progress {
     stroke: black;
-    stroke-linecap: butt;
+    stroke-linecap: round;
     stroke-opacity: 1;
     transition: stroke-dashoffset 50ms linear;
   }
