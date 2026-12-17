@@ -2,14 +2,23 @@
   import Map from '$lib/Map.svelte';
   import Matrix from '$lib/Matrix.svelte';
   import Modal from '$lib/Modal.svelte';
-  import { selectionWindow, isEmForMatrix, currentPoemId, 
-    isModalOpen } from '$lib/store.js';
+  import { selectionWindow, isEmForMatrix, currentPoemId, isModalOpen } from '$lib/store.js';
 
   const selectionWindowHydrated = selectionWindow.hydrated;
   let indexCardEl = $state(undefined);
   let isSideFlip = $state(false);
   let isMapMarkerSelected = $state(false);
   let isMatrixSliceSelected = $state(false);
+
+  $effect(() => {
+    if ($isEmForMatrix) {
+      document.fonts
+        .load('300 1em "Bitcount Prop Single"', 'Crossroads')
+        .catch((error) => {
+          console.error('Could not preload Bitcount Prop Single:', error);
+        });
+    } 
+  });
 
   $effect(() => {
     if (isMapMarkerSelected && isMatrixSliceSelected) rotateCard();
