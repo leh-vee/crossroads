@@ -66,4 +66,8 @@
     line-height: 1.5;
   }
 
+  #about-us :global(a) {
+    color: gold;
+  }
+
 </style>
