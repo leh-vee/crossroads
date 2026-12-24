@@ -6,7 +6,7 @@ If I haven’t already, I'd like to ask you someday, should our paths cross.
 
 Assuming your perspective from within my crowded, imaginal city reveals it in a new light, glinting with the possibility of finding myself there—toward the horizon of us.
 
-Crossroads is an eternal draft. If you find it compelling help me make the time to continue developing, designing and writing it by [paying what you can](https://buy.stripe.com/9B68wHgZ6eLd7pCg3adjO00).   
+Crossroads is an eternal draft. If you find it compelling help me make the time to continue developing, designing and writing it by [paying what you can](https://buy.stripe.com/6oU5kv38g6eHbFS4ksdjO01).   
 
 Loving kindness,  
 Leon Lukashevsky  
