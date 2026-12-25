@@ -11,4 +11,4 @@ Crossroads is a working draft and I'd like to keep it that way. I plan to contin
 Learn more about my hopes for the project by visiting the Crossroads substack page.
 
 Loving kindness,  
-Leon Lukashevsky
+Leon
