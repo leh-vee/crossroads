@@ -2,6 +2,7 @@
   import { isModalOpen } from '$lib/store.js';
   import aboutUsMarkdown from '$lib/content/aboutUs.md?raw';
   import markdownit from 'markdown-it';
+  import DonationForm from '$lib/DonationForm.svelte';
 
   const md = markdownit();
 
@@ -32,6 +33,7 @@
       {@html md.render(paragraph)}
     {/each}
   </div>
+  <DonationForm />
 </div>
 
 <style>

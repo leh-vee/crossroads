@@ -1,8 +1,15 @@
 <script>
-  import { poemIndex, piTail, extraTailEnd, poemTailIndexMap, currentPoemId } from '$lib/store.js';
+  import { onMount } from 'svelte';
+  import { poemIndex, piTail, extraTailEnd, poemTailIndexMap, currentPoemId, isModalOpen } from '$lib/store.js';
   import IndexCard from '$lib/IndexCard.svelte';
 
   let { data } = $props();
+
+  onMount(() => {
+    if (new URLSearchParams(window.location.search).get('donation') === 'complete') {
+      $isModalOpen = true;
+    }
+  });
 
   const usedTailIndices = [];
   Object.keys($poemIndex).forEach(docId => {

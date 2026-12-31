@@ -3,6 +3,9 @@
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
+	"engines": {
+		"node": ">=20"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
@@ -34,9 +37,11 @@
 		"vite": "^6.2.5"
 	},
 	"dependencies": {
+		"@stripe/stripe-js": "^10.5.1",
 		"csv-parse": "^6.1.0",
 		"fitty": "^2.4.2",
 		"markdown-it": "^14.3.0",
-		"ol": "^10.6.1"
+		"ol": "^10.6.1",
+		"stripe": "^23.4.0"
 	}
 }
