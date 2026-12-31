@@ -4,6 +4,7 @@
   import { onMount, createEventDispatcher } from 'svelte';
   import { poemMetadata, isCurrentPoemRead } from '$lib/store.js';
   import markdownit from 'markdown-it';
+  import fitty from 'fitty';
 
   const md = markdownit();
   const dispatch = createEventDispatcher();
@@ -19,6 +20,20 @@
   let renderedEpigraph = $derived.by(() => {
     return hasEpigraph ? md.renderInline(epigraphText) : '';
   });
+
+  let epigraphEl = $state();
+  let epigraphFitty;
+
+  function fitEpigraph() {
+    if (!epigraphEl) return;
+
+    epigraphFitty?.unsubscribe();
+    epigraphFitty = fitty(epigraphEl, {
+      minSize: 8,
+      maxSize: parseFloat(getComputedStyle(epigraphEl).fontSize),
+      multiLine: false
+    });
+  }
 
   const finalCharIndex = tweened(0, {
     duration: Math.PI * 1000,
@@ -39,11 +54,29 @@
     isTitled = true;
   });
 
+  onMount(() => {
+    window.addEventListener('resize', fitEpigraph);
+
+    return () => {
+      window.removeEventListener('resize', fitEpigraph);
+    };
+  });
+
+  $effect(() => {
+    if (!epigraphEl) return;
+
+    fitEpigraph();
+
+    return () => {
+      epigraphFitty?.unsubscribe();
+    };
+  });
+
 </script>
 
 <div id='wrapper'>
   <div id='title' class:cool={ $isCurrentPoemRead } style="width: {$widthPercent}%">{ typedTitle }</div>
-  {#if hasEpigraph }<div id='epigraph' class:visible={ isTitled }>{@html renderedEpigraph }</div>{/if}
+  {#if hasEpigraph }<div id='epigraph' bind:this={ epigraphEl } class:visible={ isTitled }>{@html renderedEpigraph }</div>{/if}
 </div>
 
 <style>
@@ -83,6 +116,7 @@
     height: 3dvw;
     font-family: Arial;
     width: 100%;
+    white-space: nowrap;
   }
   
   #epigraph.visible {
